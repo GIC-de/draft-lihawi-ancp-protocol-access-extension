@@ -4,32 +4,34 @@
 <meta charset="utf-8">
 <meta content="Common,Latin" name="scripts">
 <meta content="initial-scale=1.0" name="viewport">
-<title>Access Extensions for ANCP</title>
+<title>Access Extensions for the Access Node Control Protocol (ANCP)</title>
 <meta content="Christian Giese" name="author">
 <meta content="Thomas Haag" name="author">
 <meta content="Birgit Witschurke" name="author">
 <meta content="
        This document specifies extensions to the Access Node Control Protocol (ANCP),
-defined in RFC6320, to support Passive Optical Networks (PON) and evolving DSL
-technologies such as G.fast. To accommodate these diverse access environments,
-this document updates RFC6320 by modernizing existing terminologies, adapting
-message flows, and defining new Type-Length-Value (TLV) attributes. 
+defined in RFC 6320, to support Passive Optical Networks (PON) and evolving DSL
+technologies such as G.fast. It updates RFC 6320 by generalizing existing
+terminology and capabilities beyond DSL, specifying the format of the Port Up
+and Port Down messages for PON, and defining new Type-Length-Value (TLV)
+attributes. It also updates the guidance for assigning ANCP TLV Types. 
     " name="description">
-<meta content="xml2rfc 3.33.0" name="generator">
+<meta content="xml2rfc 3.35.0" name="generator">
 <meta content="draft-lihawi-ancp-protocol-access-extension-latest" name="ietf.draft">
 <!-- Generator version information:
-  xml2rfc 3.33.0
-    Python 3.12.13
-    ConfigArgParse 1.7
+  xml2rfc 3.35.0
+    Python 3.14.10
+    ConfigArgParse 1.10.1
     google-i18n-address 3.1.1
     intervaltree 3.2.1
     Jinja2 3.1.6
-    lxml 6.0.2
-    platformdirs 4.9.6
+    lxml 6.1.1
+    natsort 8.4.0
+    platformdirs 4.14.7
     pycountry 24.6.1
     PyYAML 6.0.3
     requests 2.33.1
-    wcwidth 0.7.0
+    wcwidth 0.9.4
 -->
 <link href="draft-lihawi-ancp-protocol-access-extension.xml" rel="alternate" type="application/rfc+xml">
 <link href="#copyright" rel="license">
@@ -65,7 +67,6 @@ message flows, and defining new Type-Length-Value (TLV) attributes.
   src: local('Lora Italic'), local('Lora-Italic'), url('https://martinthomson.github.io/rfc-css/fonts/lora-italic-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-024F, U+0259, U+1E00-1EFF, U+2020, U+20A0-20AB, U+20AD-20CF, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: italic;
@@ -114,7 +115,6 @@ message flows, and defining new Type-Length-Value (TLV) attributes.
   src: local('Lora Regular'), local('Lora-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/lora-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-
 @font-face {
   font-family: 'Lora';
   font-style: normal;
@@ -179,7 +179,6 @@ message flows, and defining new Type-Length-Value (TLV) attributes.
   font-display: swap;
   src: local('Oxygen Mono'), local('OxygenMono-Regular'), url('https://martinthomson.github.io/rfc-css/fonts/oxygenmono-regular-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
 }
 
 @font-face {
@@ -1033,7 +1032,7 @@ svg {
   & :is([stroke="white"], [stroke^="#fff"]) {
     stroke: var(--background-color);
   }
-  & :is([fill="black"], [fill^="#000"], :not([fill])) {
+  & :is([fill="black"], [fill^="#000"], :not([fill], [fill] *)) {
     fill: var(--text-color);
   }
   & :is([fill="white"], [fill^="#fff"]) {
@@ -1047,12 +1046,12 @@ svg {
 <table class="ears">
 <thead><tr>
 <td class="left">Internet-Draft</td>
-<td class="center">Access Extensions for ANCP</td>
-<td class="right">June 2026</td>
+<td class="center">ANCP Access Extensions</td>
+<td class="right">December 2026</td>
 </tr></thead>
 <tfoot><tr>
 <td class="left">Giese, et al.</td>
-<td class="center">Expires 3 December 2026</td>
+<td class="center">Expires 4 June 2027</td>
 <td class="right">[Page]</td>
 </tr></tfoot>
 </table>
@@ -1068,12 +1067,12 @@ svg {
 <a href="https://www.rfc-editor.org/rfc/rfc6320" class="eref">6320</a> (if approved)</dd>
 <dt class="label-published">Published:</dt>
 <dd class="published">
-<time datetime="2026-06-01" class="published">1 June 2026</time>
+<time datetime="2026-12-01" class="published">1 December 2026</time>
     </dd>
 <dt class="label-intended-status">Intended Status:</dt>
 <dd class="intended-status">Experimental</dd>
 <dt class="label-expires">Expires:</dt>
-<dd class="expires"><time datetime="2026-12-03">3 December 2026</time></dd>
+<dd class="expires"><time datetime="2027-06-04">4 June 2027</time></dd>
 <dt class="label-authors">Authors:</dt>
 <dd class="authors">
 <div class="author">
@@ -1091,14 +1090,15 @@ svg {
 </dd>
 </dl>
 </div>
-<h1 id="title">Access Extensions for ANCP</h1>
+<h1 id="title">Access Extensions for the Access Node Control Protocol (ANCP)</h1>
 <section id="section-abstract">
       <h2 id="abstract"><a href="#abstract" class="selfRef">Abstract</a></h2>
 <p id="section-abstract-1">This document specifies extensions to the Access Node Control Protocol (ANCP),
-defined in RFC6320, to support Passive Optical Networks (PON) and evolving DSL
-technologies such as G.fast. To accommodate these diverse access environments,
-this document updates RFC6320 by modernizing existing terminologies, adapting
-message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
+defined in RFC 6320, to support Passive Optical Networks (PON) and evolving DSL
+technologies such as G.fast. It updates RFC 6320 by generalizing existing
+terminology and capabilities beyond DSL, specifying the format of the Port Up
+and Port Down messages for PON, and defining new Type-Length-Value (TLV)
+attributes. It also updates the guidance for assigning ANCP TLV Types.<a href="#section-abstract-1" class="pilcrow">¶</a></p>
 </section>
 <section class="note rfcEditorRemove" id="section-note.1">
       <h2 id="name-about-this-document">
@@ -1106,9 +1106,16 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
       </h2>
 <p id="section-note.1-1">This note is to be removed before publishing as an RFC.<a href="#section-note.1-1" class="pilcrow">¶</a></p>
 <p id="section-note.1-2">
+        The latest revision of this draft can be found at <span><a href="https://GIC-de.github.io/draft-lihawi-ancp-protocol-access-extension/draft-lihawi-ancp-protocol-access-extension.html">https://GIC-de.github.io/draft-lihawi-ancp-protocol-access-extension/draft-lihawi-ancp-protocol-access-extension.html</a></span>.
         Status information for this document may be found at <span><a href="https://datatracker.ietf.org/doc/draft-lihawi-ancp-protocol-access-extension/">https://datatracker.ietf.org/doc/draft-lihawi-ancp-protocol-access-extension/</a></span>.<a href="#section-note.1-2" class="pilcrow">¶</a></p>
-<p id="section-note.1-3">Source for this draft and an issue tracker can be found at
-        <span><a href="https://github.com/GIC-de/draft-lihawi-ancp-protocol-access-extension">https://github.com/GIC-de/draft-lihawi-ancp-protocol-access-extension</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
+<p id="section-note.1-3">
+        Discussion of this document takes place on the
+        Broadband non-WG mailing list (<span><a href="mailto:broadband@ietf.org">mailto:broadband@ietf.org</a></span>),
+        which is archived at <span><a href="https://mailarchive.ietf.org/arch/browse/broadband/">https://mailarchive.ietf.org/arch/browse/broadband/</a></span>.
+        Subscribe at <span><a href="https://www.ietf.org/mailman/listinfo/broadband/">https://www.ietf.org/mailman/listinfo/broadband/</a></span>.<a href="#section-note.1-3" class="pilcrow">¶</a></p>
+<p id="section-note.1-4">Source for this draft and an issue tracker can be found at
+        <span><a href="https://github.com/GIC-de/draft-lihawi-ancp-protocol-access-extension">https://github.com/GIC-de/draft-lihawi-ancp-protocol-access-extension</a></span>.<a href="#section-note.1-4" class="pilcrow">¶</a></p>
+<p id="section-note.1-5">The ANCP Working Group, which produced RFC 6320, has concluded. Until a suitable working group is chartered, the non-WG broadband mailing list is the primary venue for this document.<a href="#section-note.1-5" class="pilcrow">¶</a></p>
 </section>
 <div id="status-of-memo">
 <section id="section-boilerplate.1">
@@ -1129,7 +1136,7 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
         time. It is inappropriate to use Internet-Drafts as reference
         material or to cite them other than as "work in progress."<a href="#section-boilerplate.1-3" class="pilcrow">¶</a></p>
 <p id="section-boilerplate.1-4">
-        This Internet-Draft will expire on 3 December 2026.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
+        This Internet-Draft will expire on 4 June 2027.<a href="#section-boilerplate.1-4" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="copyright">
@@ -1171,19 +1178,31 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
             <p id="section-toc.1-1.4.1"><a href="#section-4" class="auto internal xref">4</a>.  <a href="#name-modification-to-dsl-type-tl" class="internal xref">Modification to DSL-Type TLV 0x0091</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5">
-            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-extension-to-dsl-sub-tlv" class="internal xref">Extension to DSL Sub TLV</a></p>
+            <p id="section-toc.1-1.5.1"><a href="#section-5" class="auto internal xref">5</a>.  <a href="#name-extensions-to-the-dsl-line-" class="internal xref">Extensions to the DSL Line Attribute TLVs</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.1">
-                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-expected-throughput-etr-tlv" class="internal xref">Expected Throughput (ETR) TLV</a></p>
+                <p id="section-toc.1-1.5.2.1.1"><a href="#section-5.1" class="auto internal xref">5.1</a>.  <a href="#name-expected-throughput-upstrea" class="internal xref">Expected-Throughput-Upstream TLV</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.2">
-                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-attainable-expected-through" class="internal xref">Attainable Expected Throughput (ATTETR) TLV</a></p>
+                <p id="section-toc.1-1.5.2.2.1"><a href="#section-5.2" class="auto internal xref">5.2</a>.  <a href="#name-expected-throughput-downstr" class="internal xref">Expected-Throughput-Downstream TLV</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.3">
-                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-gamma-data-rate-gdr-tlv" class="internal xref">Gamma Data Rate (GDR) TLV</a></p>
+                <p id="section-toc.1-1.5.2.3.1"><a href="#section-5.3" class="auto internal xref">5.3</a>.  <a href="#name-attainable-expected-through" class="internal xref">Attainable-Expected-Throughput-Upstream TLV</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.4">
-                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-attainable-gamma-data-rate-" class="internal xref">Attainable Gamma Data Rate (ATTGDR) TLV</a></p>
+                <p id="section-toc.1-1.5.2.4.1"><a href="#section-5.4" class="auto internal xref">5.4</a>.  <a href="#name-attainable-expected-throughp" class="internal xref">Attainable-Expected-Throughput-Downstream TLV</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.5">
+                <p id="section-toc.1-1.5.2.5.1"><a href="#section-5.5" class="auto internal xref">5.5</a>.  <a href="#name-gamma-data-rate-upstream-tl" class="internal xref">Gamma-Data-Rate-Upstream TLV</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.6">
+                <p id="section-toc.1-1.5.2.6.1"><a href="#section-5.6" class="auto internal xref">5.6</a>.  <a href="#name-gamma-data-rate-downstream-" class="internal xref">Gamma-Data-Rate-Downstream TLV</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.7">
+                <p id="section-toc.1-1.5.2.7.1"><a href="#section-5.7" class="auto internal xref">5.7</a>.  <a href="#name-attainable-gamma-data-rate-" class="internal xref">Attainable-Gamma-Data-Rate-Upstream TLV</a></p>
+</li>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.5.2.8">
+                <p id="section-toc.1-1.5.2.8.1"><a href="#section-5.8" class="auto internal xref">5.8</a>.  <a href="#name-attainable-gamma-data-rate-d" class="internal xref">Attainable-Gamma-Data-Rate-Downstream TLV</a></p>
 </li>
             </ul>
 </li>
@@ -1202,32 +1221,37 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
                   <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.2">
                     <p id="section-toc.1-1.6.2.2.2.2.1"><a href="#section-6.2.2" class="auto internal xref">6.2.2</a>.  <a href="#name-access-loop-remote-id-tlv" class="internal xref">Access-Loop-Remote-ID TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.3">
-                    <p id="section-toc.1-1.6.2.2.2.3.1"><a href="#section-6.2.3" class="auto internal xref">6.2.3</a>.  <a href="#name-pon-access-line-attributes-" class="internal xref">PON-Access-Line-Attributes TLV</a></p>
+                </ul>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.4">
-                    <p id="section-toc.1-1.6.2.2.2.4.1"><a href="#section-6.2.4" class="auto internal xref">6.2.4</a>.  <a href="#name-pon-access-type-tlv" class="internal xref">PON-Access-Type TLV</a></p>
+              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3">
+                <p id="section-toc.1-1.6.2.3.1"><a href="#section-6.3" class="auto internal xref">6.3</a>.  <a href="#name-tlvs-for-pon-access-line-at" class="internal xref">TLVs for PON Access Line Attributes</a></p>
+<ul class="compact toc ulBare ulEmpty">
+<li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.1">
+                    <p id="section-toc.1-1.6.2.3.2.1.1"><a href="#section-6.3.1" class="auto internal xref">6.3.1</a>.  <a href="#name-pon-access-line-attributes-" class="internal xref">PON-Access-Line-Attributes TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.5">
-                    <p id="section-toc.1-1.6.2.2.2.5.1"><a href="#section-6.2.5" class="auto internal xref">6.2.5</a>.  <a href="#name-ont-onu-average-data-rate-d" class="internal xref">ONT/ONU-Average-Data-Rate-Downstream TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.2">
+                    <p id="section-toc.1-1.6.2.3.2.2.1"><a href="#section-6.3.2" class="auto internal xref">6.3.2</a>.  <a href="#name-pon-access-type-tlv" class="internal xref">PON-Access-Type TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.6">
-                    <p id="section-toc.1-1.6.2.2.2.6.1"><a href="#section-6.2.6" class="auto internal xref">6.2.6</a>.  <a href="#name-ont-onu-peak-data-rate-down" class="internal xref">ONT/ONU-Peak-Data-Rate-Downstream TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.3">
+                    <p id="section-toc.1-1.6.2.3.2.3.1"><a href="#section-6.3.3" class="auto internal xref">6.3.3</a>.  <a href="#name-onu-average-data-rate-downs" class="internal xref">ONU-Average-Data-Rate-Downstream TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.7">
-                    <p id="section-toc.1-1.6.2.2.2.7.1"><a href="#section-6.2.7" class="auto internal xref">6.2.7</a>.  <a href="#name-ont-onu-maximum-data-rate-u" class="internal xref">ONT/ONU-Maximum-Data-Rate-Upstream TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.4">
+                    <p id="section-toc.1-1.6.2.3.2.4.1"><a href="#section-6.3.4" class="auto internal xref">6.3.4</a>.  <a href="#name-onu-peak-data-rate-downstre" class="internal xref">ONU-Peak-Data-Rate-Downstream TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.8">
-                    <p id="section-toc.1-1.6.2.2.2.8.1"><a href="#section-6.2.8" class="auto internal xref">6.2.8</a>.  <a href="#name-ont-onu-assured-data-rate-u" class="internal xref">ONT/ONU-Assured-Data-Rate-Upstream TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.5">
+                    <p id="section-toc.1-1.6.2.3.2.5.1"><a href="#section-6.3.5" class="auto internal xref">6.3.5</a>.  <a href="#name-onu-maximum-data-rate-upstr" class="internal xref">ONU-Maximum-Data-Rate-Upstream TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.9">
-                    <p id="section-toc.1-1.6.2.2.2.9.1"><a href="#section-6.2.9" class="auto internal xref">6.2.9</a>.  <a href="#name-pon-tree-maximum-data-rate-" class="internal xref">PON-Tree-Maximum-Data-Rate-Upstream TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.6">
+                    <p id="section-toc.1-1.6.2.3.2.6.1"><a href="#section-6.3.6" class="auto internal xref">6.3.6</a>.  <a href="#name-onu-assured-data-rate-upstr" class="internal xref">ONU-Assured-Data-Rate-Upstream TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.10">
-                    <p id="section-toc.1-1.6.2.2.2.10.1"><a href="#section-6.2.10" class="auto internal xref">6.2.10</a>. <a href="#name-pon-tree-maximum-data-rate-d" class="internal xref">PON-Tree-Maximum-Data-Rate-Downstream TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.7">
+                    <p id="section-toc.1-1.6.2.3.2.7.1"><a href="#section-6.3.7" class="auto internal xref">6.3.7</a>.  <a href="#name-pon-tree-maximum-data-rate-" class="internal xref">PON-Tree-Maximum-Data-Rate-Upstream TLV</a></p>
 </li>
-                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.2.2.11">
-                    <p id="section-toc.1-1.6.2.2.2.11.1"><a href="#section-6.2.11" class="auto internal xref">6.2.11</a>. <a href="#name-reserved-tlv" class="internal xref">Reserved TLV</a></p>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.8">
+                    <p id="section-toc.1-1.6.2.3.2.8.1"><a href="#section-6.3.8" class="auto internal xref">6.3.8</a>.  <a href="#name-pon-tree-maximum-data-rate-d" class="internal xref">PON-Tree-Maximum-Data-Rate-Downstream TLV</a></p>
+</li>
+                  <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.6.2.3.2.9">
+                    <p id="section-toc.1-1.6.2.3.2.9.1"><a href="#section-6.3.9" class="auto internal xref">6.3.9</a>.  <a href="#name-reserved-tlv" class="internal xref">Reserved TLV</a></p>
 </li>
                 </ul>
 </li>
@@ -1240,16 +1264,13 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
             <p id="section-toc.1-1.8.1"><a href="#section-8" class="auto internal xref">8</a>.  <a href="#name-iana-considerations" class="internal xref">IANA Considerations</a></p>
 <ul class="compact toc ulBare ulEmpty">
 <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.1">
-                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-early-iana-allocation-reque" class="internal xref">Early IANA Allocation Request</a></p>
+                <p id="section-toc.1-1.8.2.1.1"><a href="#section-8.1" class="auto internal xref">8.1</a>.  <a href="#name-ancp-tlv-type-registry" class="internal xref">ANCP TLV Type Registry</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.2">
-                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-ancp-tlv-type-registry" class="internal xref">ANCP TLV Type Registry</a></p>
+                <p id="section-toc.1-1.8.2.2.1"><a href="#section-8.2" class="auto internal xref">8.2</a>.  <a href="#name-creation-of-the-ancp-dsl-ty" class="internal xref">Creation of the ANCP DSL-Type Registry</a></p>
 </li>
               <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.3">
-                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-creation-of-the-ancp-dsl-ty" class="internal xref">Creation of the ANCP DSL-Type Registry</a></p>
-</li>
-              <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.8.2.4">
-                <p id="section-toc.1-1.8.2.4.1"><a href="#section-8.4" class="auto internal xref">8.4</a>.  <a href="#name-creation-of-the-ancp-pon-ac" class="internal xref">Creation of the ANCP PON-Access-Type Registry</a></p>
+                <p id="section-toc.1-1.8.2.3.1"><a href="#section-8.3" class="auto internal xref">8.3</a>.  <a href="#name-creation-of-the-ancp-pon-ac" class="internal xref">Creation of the ANCP PON-Access-Type Registry</a></p>
 </li>
             </ul>
 </li>
@@ -1265,10 +1286,13 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
             </ul>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.10">
-            <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+            <p id="section-toc.1-1.10.1"><a href="#appendix-A" class="auto internal xref">Appendix A</a>.  <a href="#name-tlv-types-used-by-earlier-v" class="internal xref">TLV Types Used by Earlier Versions</a></p>
 </li>
           <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.11">
-            <p id="section-toc.1-1.11.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
+            <p id="section-toc.1-1.11.1"><a href="#appendix-B" class="auto internal xref"></a><a href="#name-acknowledgments" class="internal xref">Acknowledgments</a></p>
+</li>
+          <li class="compact toc ulBare ulEmpty" id="section-toc.1-1.12">
+            <p id="section-toc.1-1.12.1"><a href="#appendix-C" class="auto internal xref"></a><a href="#name-authors-addresses" class="internal xref">Authors' Addresses</a></p>
 </li>
         </ul>
 </nav>
@@ -1280,7 +1304,7 @@ message flows, and defining new Type-Length-Value (TLV) attributes.<a href="#sec
 <a href="#section-1" class="section-number selfRef">1. </a><a href="#name-introduction" class="section-name selfRef">Introduction</a>
       </h2>
 <p id="section-1-1">While <span>[<a href="#RFC6934" class="cite xref">RFC6934</a>]</span> outlines the application of ANCP to Passive Optical Networks (PON),
-the core ANCP specification (<span>[<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>) has not yet been updated to natively support
+the core ANCP specification <span>[<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> has not yet been updated to natively support
 these deployments. Concurrently, DSL technology has continued to advance, introducing
 upgraded standards like G.fast, VDSL2 Vectoring, and VDSL2 Annex Q to deliver significantly
 higher bandwidths over the last mile. To bridge this gap, this document updates the protocol
@@ -1302,53 +1326,39 @@ but also updates some definitions where appropriate.<a href="#section-2-2" class
 <span class="break"></span><dl class="dlParallel" id="section-2-3">
         <dt id="section-2-3.1">Access Node (AN):</dt>
         <dd style="margin-left: 1.5em" id="section-2-3.2">
-          <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-2-3.2.1.1">
-              <p id="section-2-3.2.1.1.1">Network device <span>[<a href="#RFC5851" class="cite xref">RFC5851</a>]</span>, usually located at a
+          <p id="section-2-3.2.1">Network device (based on the definition in <span>[<a href="#RFC5851" class="cite xref">RFC5851</a>]</span>), usually located at a
   service provider central office or street cabinet that terminates access
   (local) loop connections from subscribers. In case the access loop is a
   Digital Subscriber Line (DSL), the Access Node provides DSL signal
   termination and is referred to as a DSL Access Multiplexer (DSLAM). In
   case the access loop is a Passive Optical Network (PON), the Access Node
-  is referred to as an Optical Line Terminal (OLT).<a href="#section-2-3.2.1.1.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+  is referred to as an Optical Line Terminal (OLT).<a href="#section-2-3.2.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-3.3">Optical Line Terminal (OLT):</dt>
         <dd style="margin-left: 1.5em" id="section-2-3.4">
-          <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-2-3.4.1.1">
-              <p id="section-2-3.4.1.1.1">The OLT is located in the service provider's
+          <p id="section-2-3.4.1">The OLT is located in the service provider's
   central office (CO) or street cabinet. It terminates and aggregates
   multiple PONs (providing fiber access to multiple premises or
   neighborhoods) on the subscriber side and interfaces with the Network
-  Access Server (NAS) that provides subscriber management.<a href="#section-2-3.4.1.1.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+  Access Server (NAS) that provides subscriber management.<a href="#section-2-3.4.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-3.5">Optical Network Terminal (ONT):</dt>
         <dd style="margin-left: 1.5em" id="section-2-3.6">
-          <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-2-3.6.1.1">
-              <p id="section-2-3.6.1.1.1">The ONT terminates PON on the network side
+          <p id="section-2-3.6.1">The ONT terminates PON on the network side
   and provides PON adaptation. The subscriber side interface and the
   location of the ONT are dictated by the type of network deployment. For
   an FTTP deployment (with fiber all the way to the apartment or living
   unit), ONT has Ethernet (Fast Ethernet (FE) / Gigabit Ethernet (GE) /
   Multimedia over Coax Alliance (MoCA)) connectivity with the Home Gateway
   (HGW) / Customer Premises Equipment (CPE). In certain cases, one ONT may
-  provide connections to more than one Home Gateway at the same time.<a href="#section-2-3.6.1.1.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+  provide connections to more than one Home Gateway at the same time.<a href="#section-2-3.6.1" class="pilcrow">¶</a></p>
 </dd>
         <dd class="break"></dd>
 <dt id="section-2-3.7">Optical Network Unit (ONU):</dt>
         <dd style="margin-left: 1.5em" id="section-2-3.8">
-          <ul class="normal ulEmpty">
-<li class="normal ulEmpty" id="section-2-3.8.1.1">
-              <p id="section-2-3.8.1.1.1">The ONU is a generic term denoting a device that
+          <p id="section-2-3.8.1">The ONU is a generic term denoting a device that
   terminates any one of the distributed (leaf) endpoints of an Optical
   Distribution Network (ODN), implements a PON protocol, and adapts PON
   PDUs to subscriber service interfaces. In the case of a multi-dwelling
@@ -1359,12 +1369,11 @@ but also updates some definitions where appropriate.<a href="#section-2-2" class
   fiber is terminated outside the premises (neighborhood or curb side) on
   an ONT/ONU, the last-leg-premises connections could be via existing or
   new copper, with xDSL physical layer (typically VDSL2). In this case, the
-  ONU effectively is a "PON-fed DSLAM". In new FTTdp based deployments the
-  access node is named DPU (Distribution Point Unit). Basically from ANCP
-  perspective this node provides the same functionality. Besides VDSL2,
-  G.fast is mature and widely deployed.<a href="#section-2-3.8.1.1.1" class="pilcrow">¶</a></p>
-</li>
-          </ul>
+  ONU effectively is a "PON-fed DSLAM". In Fiber-to-the-Distribution-Point (FTTdp)
+  deployments, this node is referred to as a Distribution Point Unit (DPU).
+  From an ANCP perspective, a DPU provides the same functionality as an ONU.
+  Besides VDSL2, DPUs commonly use G.fast.
+  In this document, the term ONU includes ONTs.<a href="#section-2-3.8.1" class="pilcrow">¶</a></p>
 </dd>
       <dd class="break"></dd>
 </dl>
@@ -1375,10 +1384,10 @@ but also updates some definitions where appropriate.<a href="#section-2-2" class
       <h2 id="name-modification-to-ancp-genera">
 <a href="#section-3" class="section-number selfRef">3. </a><a href="#name-modification-to-ancp-genera" class="section-name selfRef">Modification to ANCP - General Aspects</a>
       </h2>
-<p id="section-3-1">When applied to PON, ANCP message formats remain identical to those described
-in <span><a href="https://rfc-editor.org/rfc/rfc6320#section-3.5.1" class="relref">Section 3.5.1</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>. However, specific message descriptions must be
-updated to broaden their applicability beyond DSL deployments to include other
-access networks.<a href="#section-3-1" class="pilcrow">¶</a></p>
+<p id="section-3-1">When applied to PON, the ANCP general message formats (<span><a href="https://rfc-editor.org/rfc/rfc6320#section-3.6" class="relref">Section 3.6</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>)
+and the Adjacency message format (<span><a href="https://rfc-editor.org/rfc/rfc6320#section-3.5.1" class="relref">Section 3.5.1</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>) remain unchanged.
+However, specific message descriptions must be updated to broaden their
+applicability beyond DSL deployments to include other access networks.<a href="#section-3-1" class="pilcrow">¶</a></p>
 <p id="section-3-2">Specifically, the ANCP Adjacency message is extended to support access technologies
 beyond DSL. To achieve this, the following existing ANCP capabilities are updated to
 specify an Access Technology of "ANY":<a href="#section-3-2" class="pilcrow">¶</a></p>
@@ -1440,7 +1449,7 @@ see <span><a href="https://rfc-editor.org/rfc/rfc6320#section-8" class="relref">
       </ul>
 </section>
 </div>
-<div id="modification-to-dsl-type-tlv-0x0091">
+<div id="dsl-type">
 <section id="section-4">
       <h2 id="name-modification-to-dsl-type-tl">
 <a href="#section-4" class="section-number selfRef">4. </a><a href="#name-modification-to-dsl-type-tl" class="section-name selfRef">Modification to DSL-Type TLV 0x0091</a>
@@ -1449,196 +1458,217 @@ see <span><a href="https://rfc-editor.org/rfc/rfc6320#section-8" class="relref">
 <p id="section-4-2">Value: 32-bit unsigned integer<a href="#section-4-2" class="pilcrow">¶</a></p>
 <ul class="normal">
 <li class="normal" id="section-4-3.1">
-          <p id="section-4-3.1.1">G.fast = 8<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.1.1">Unknown = 7<a href="#section-4-3.1.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-3.2">
-          <p id="section-4-3.2.1">VDSL2 Annex Q = 9<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.2.1">G.fast = 8<a href="#section-4-3.2.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-3.3">
-          <p id="section-4-3.3.1">SDSL bonded = 10<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.3.1">VDSL2 Annex Q = 9<a href="#section-4-3.3.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-3.4">
-          <p id="section-4-3.4.1">VDSL2 bonded = 11<a href="#section-4-3.4.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.4.1">SDSL bonded = 10<a href="#section-4-3.4.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-3.5">
-          <p id="section-4-3.5.1">G.fast bonded = 12<a href="#section-4-3.5.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.5.1">VDSL2 bonded = 11<a href="#section-4-3.5.1" class="pilcrow">¶</a></p>
 </li>
         <li class="normal" id="section-4-3.6">
-          <p id="section-4-3.6.1">VDSL2 Annex Q bonded = 13<a href="#section-4-3.6.1" class="pilcrow">¶</a></p>
+          <p id="section-4-3.6.1">G.fast bonded = 12<a href="#section-4-3.6.1" class="pilcrow">¶</a></p>
+</li>
+        <li class="normal" id="section-4-3.7">
+          <p id="section-4-3.7.1">VDSL2 Annex Q bonded = 13<a href="#section-4-3.7.1" class="pilcrow">¶</a></p>
 </li>
       </ul>
 </section>
 </div>
-<div id="extension-to-dsl-sub-tlv">
+<div id="gfast-tlvs">
 <section id="section-5">
-      <h2 id="name-extension-to-dsl-sub-tlv">
-<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-extension-to-dsl-sub-tlv" class="section-name selfRef">Extension to DSL Sub TLV</a>
+      <h2 id="name-extensions-to-the-dsl-line-">
+<a href="#section-5" class="section-number selfRef">5. </a><a href="#name-extensions-to-the-dsl-line-" class="section-name selfRef">Extensions to the DSL Line Attribute TLVs</a>
       </h2>
-<p id="section-5-1">DSL sub TLVs are listed in <span><a href="https://rfc-editor.org/rfc/rfc6320#section-6.5" class="relref">Section 6.5</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>.
-G.fast requires beside existing TLVs the following new TLVs.<a href="#section-5-1" class="pilcrow">¶</a></p>
-<div id="expected-throughput-etr-tlv">
+<p id="section-5-1">The TLVs for DSL line attributes are listed in <span><a href="https://rfc-editor.org/rfc/rfc6320#section-6.5" class="relref">Section 6.5</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>.
+In addition to these existing TLVs, G.fast requires the following new TLVs.
+Like the existing DSL line attribute TLVs, they are encapsulated within the
+DSL-Line-Attributes TLV.<a href="#section-5-1" class="pilcrow">¶</a></p>
+<div id="expected-throughput-upstream-tlv">
 <section id="section-5.1">
-        <h3 id="name-expected-throughput-etr-tlv">
-<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-expected-throughput-etr-tlv" class="section-name selfRef">Expected Throughput (ETR) TLV</a>
+        <h3 id="name-expected-throughput-upstrea">
+<a href="#section-5.1" class="section-number selfRef">5.1. </a><a href="#name-expected-throughput-upstrea" class="section-name selfRef">Expected-Throughput-Upstream TLV</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="section-5.1-1.1">
-            <p id="section-5.1-1.1.1">Type: 0x009B Expected Throughput at L2 (ETR) upstream<a href="#section-5.1-1.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.1-1.1.2.1">
-                <p id="section-5.1-1.1.2.1.1">Length: 4 bytes<a href="#section-5.1-1.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.1-1.1.2.2">
-                <p id="section-5.1-1.1.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.1-1.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.1-1.1.2.3">
-                <p id="section-5.1-1.1.2.3.1">Description: Reports the expected throughput upstream after
-retransmission (ITU-T G.997.2, clause 7.11.1.2).<a href="#section-5.1-1.1.2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+            <p id="section-5.1-1.1.1">Type: 0x009B<a href="#section-5.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.1-1.2">
-            <p id="section-5.1-1.2.1">Type: 0x009C Expected Throughput at L2 (ETR) downstream<a href="#section-5.1-1.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.1-1.2.2.1">
-                <p id="section-5.1-1.2.2.1.1">Length: 4 bytes<a href="#section-5.1-1.2.2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-5.1-1.2.1">Description: Expected throughput (ETRus) upstream on a G.fast access line, as defined in
+clause 7.11.1 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.1-1.2.2.2">
-                <p id="section-5.1-1.2.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.1-1.2.2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.1-1.3">
+            <p id="section-5.1-1.3.1">Length: 4 bytes<a href="#section-5.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.1-1.2.2.3">
-                <p id="section-5.1-1.2.2.3.1">Description: Reports the expected throughput downstream after
-retransmission (ITU-T G.997.2, clause 7.11.1.2).<a href="#section-5.1-1.2.2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+          <li class="normal" id="section-5.1-1.4">
+            <p id="section-5.1-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.1-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
-<div id="attainable-expected-throughput-attetr-tlv">
+<div id="expected-throughput-downstream-tlv">
 <section id="section-5.2">
-        <h3 id="name-attainable-expected-through">
-<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-attainable-expected-through" class="section-name selfRef">Attainable Expected Throughput (ATTETR) TLV</a>
+        <h3 id="name-expected-throughput-downstr">
+<a href="#section-5.2" class="section-number selfRef">5.2. </a><a href="#name-expected-throughput-downstr" class="section-name selfRef">Expected-Throughput-Downstream TLV</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="section-5.2-1.1">
-            <p id="section-5.2-1.1.1">Type: 0x009D Attainable Expected Throughput (ATTETR) upstream<a href="#section-5.2-1.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.2-1.1.2.1">
-                <p id="section-5.2-1.1.2.1.1">Length: 4 bytes<a href="#section-5.2-1.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.2-1.1.2.2">
-                <p id="section-5.2-1.1.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.2-1.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.2-1.1.2.3">
-                <p id="section-5.2-1.1.2.3.1">Description: Reports the attainable expected throughput upstream
-at L2 (ITU-T G.997.2, clause 7.11.2.2).<a href="#section-5.2-1.1.2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+            <p id="section-5.2-1.1.1">Type: 0x009C<a href="#section-5.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.2-1.2">
-            <p id="section-5.2-1.2.1">Type: 0x009E Attainable Expected Throughput (ATTETR) downstream<a href="#section-5.2-1.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.2-1.2.2.1">
-                <p id="section-5.2-1.2.2.1.1">Length: 4 bytes<a href="#section-5.2-1.2.2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-5.2-1.2.1">Description: Expected throughput (ETRds) downstream on a G.fast access line, as defined in
+clause 7.11.1 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.2-1.2.2.2">
-                <p id="section-5.2-1.2.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.2-1.2.2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.2-1.3">
+            <p id="section-5.2-1.3.1">Length: 4 bytes<a href="#section-5.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.2-1.2.2.3">
-                <p id="section-5.2-1.2.2.3.1">Description: Reports the attainable expected throughput downstream
-at L2 (ITU-T G.997.2, clause 7.11.2.2).<a href="#section-5.2-1.2.2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+          <li class="normal" id="section-5.2-1.4">
+            <p id="section-5.2-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.2-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
-<div id="gamma-data-rate-gdr-tlv">
+<div id="attainable-expected-throughput-upstream-tlv">
 <section id="section-5.3">
-        <h3 id="name-gamma-data-rate-gdr-tlv">
-<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-gamma-data-rate-gdr-tlv" class="section-name selfRef">Gamma Data Rate (GDR) TLV</a>
+        <h3 id="name-attainable-expected-through">
+<a href="#section-5.3" class="section-number selfRef">5.3. </a><a href="#name-attainable-expected-through" class="section-name selfRef">Attainable-Expected-Throughput-Upstream TLV</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="section-5.3-1.1">
-            <p id="section-5.3-1.1.1">Type: 0x009F Gamma data rate (GDR) upstream<a href="#section-5.3-1.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.3-1.1.2.1">
-                <p id="section-5.3-1.1.2.1.1">Length: 4 bytes<a href="#section-5.3-1.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.3-1.1.2.2">
-                <p id="section-5.3-1.1.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.3-1.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.3-1.1.2.3">
-                <p id="section-5.3-1.1.2.3.1">Description: Reports the Gamma data rate (GDR)<a href="#section-5.3-1.1.2.3.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.3-1.1.2.4">
-                <p id="section-5.3-1.1.2.4.1">upstream (ITU-T G.997.2, clause 7.11.1.3).<a href="#section-5.3-1.1.2.4.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+            <p id="section-5.3-1.1.1">Type: 0x009D<a href="#section-5.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.3-1.2">
-            <p id="section-5.3-1.2.1">Type: 0x00A0 Gamma Data Rate (GDR) downstream<a href="#section-5.3-1.2.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.3-1.2.2.1">
-                <p id="section-5.3-1.2.2.1.1">Length: 4 bytes<a href="#section-5.3-1.2.2.1.1" class="pilcrow">¶</a></p>
+            <p id="section-5.3-1.2.1">Description: Attainable expected throughput (ATTETRus) upstream on a G.fast access line, as defined in
+clause 7.11.2 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.3-1.2.2.2">
-                <p id="section-5.3-1.2.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.3-1.2.2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.3-1.3">
+            <p id="section-5.3-1.3.1">Length: 4 bytes<a href="#section-5.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.3-1.2.2.3">
-                <p id="section-5.3-1.2.2.3.1">Description: Reports the Gamma data rate (GDR)<a href="#section-5.3-1.2.2.3.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.3-1.2.2.4">
-                <p id="section-5.3-1.2.2.4.1">downstream (ITU-T G.997.2, clause 7.11.1.3).<a href="#section-5.3-1.2.2.4.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+          <li class="normal" id="section-5.3-1.4">
+            <p id="section-5.3-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
-<div id="attainable-gamma-data-rate-attgdr-tlv">
+<div id="attainable-expected-throughput-downstream-tlv">
 <section id="section-5.4">
-        <h3 id="name-attainable-gamma-data-rate-">
-<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-attainable-gamma-data-rate-" class="section-name selfRef">Attainable Gamma Data Rate (ATTGDR) TLV</a>
+        <h3 id="name-attainable-expected-throughp">
+<a href="#section-5.4" class="section-number selfRef">5.4. </a><a href="#name-attainable-expected-throughp" class="section-name selfRef">Attainable-Expected-Throughput-Downstream TLV</a>
         </h3>
 <ul class="normal">
 <li class="normal" id="section-5.4-1.1">
-            <p id="section-5.4-1.1.1">Type: 0x00A1 Attainable Gamma data rate (ATTGDR) upstream<a href="#section-5.4-1.1.1" class="pilcrow">¶</a></p>
-<ul class="normal">
-<li class="normal" id="section-5.4-1.1.2.1">
-                <p id="section-5.4-1.1.2.1.1">Length: 4 bytes<a href="#section-5.4-1.1.2.1.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.4-1.1.2.2">
-                <p id="section-5.4-1.1.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.4-1.1.2.2.1" class="pilcrow">¶</a></p>
-</li>
-              <li class="normal" id="section-5.4-1.1.2.3">
-                <p id="section-5.4-1.1.2.3.1">Description: Reports the attainable Gamma data rate
-upstream (ATTGDR) (ITU-T G.997.2, clause 7.11.2.3).<a href="#section-5.4-1.1.2.3.1" class="pilcrow">¶</a></p>
-</li>
-            </ul>
+            <p id="section-5.4-1.1.1">Type: 0x009E<a href="#section-5.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
           <li class="normal" id="section-5.4-1.2">
-            <p id="section-5.4-1.2.1">Type: 0x00A2 Attainable Gamma data rate (ATTGDR) downstream<a href="#section-5.4-1.2.1" class="pilcrow">¶</a></p>
+            <p id="section-5.4-1.2.1">Description: Attainable expected throughput (ATTETRds) downstream on a G.fast access line, as defined in
+clause 7.11.2 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.4-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.4-1.3">
+            <p id="section-5.4-1.3.1">Length: 4 bytes<a href="#section-5.4-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.4-1.4">
+            <p id="section-5.4-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.4-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="gamma-data-rate-upstream-tlv">
+<section id="section-5.5">
+        <h3 id="name-gamma-data-rate-upstream-tl">
+<a href="#section-5.5" class="section-number selfRef">5.5. </a><a href="#name-gamma-data-rate-upstream-tl" class="section-name selfRef">Gamma-Data-Rate-Upstream TLV</a>
+        </h3>
 <ul class="normal">
-<li class="normal" id="section-5.4-1.2.2.1">
-                <p id="section-5.4-1.2.2.1.1">Length: 4 bytes<a href="#section-5.4-1.2.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-5.5-1.1">
+            <p id="section-5.5-1.1.1">Type: 0x009F<a href="#section-5.5-1.1.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.4-1.2.2.2">
-                <p id="section-5.4-1.2.2.2.1">Value: Rate in kbits/s as a 32-bit unsigned integer.<a href="#section-5.4-1.2.2.2.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.5-1.2">
+            <p id="section-5.5-1.2.1">Description: Gamma data rate (GDRus) upstream on a G.fast access line, as defined in
+clause 7.11.1 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.5-1.2.1" class="pilcrow">¶</a></p>
 </li>
-              <li class="normal" id="section-5.4-1.2.2.3">
-                <p id="section-5.4-1.2.2.3.1">Description: Reports the attainable Gamma data rate (ATTGDR)
-downstream (ITU-T G.997.2, clause 7.11.2.3).<a href="#section-5.4-1.2.2.3.1" class="pilcrow">¶</a></p>
+          <li class="normal" id="section-5.5-1.3">
+            <p id="section-5.5-1.3.1">Length: 4 bytes<a href="#section-5.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            </ul>
+          <li class="normal" id="section-5.5-1.4">
+            <p id="section-5.5-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.5-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="gamma-data-rate-downstream-tlv">
+<section id="section-5.6">
+        <h3 id="name-gamma-data-rate-downstream-">
+<a href="#section-5.6" class="section-number selfRef">5.6. </a><a href="#name-gamma-data-rate-downstream-" class="section-name selfRef">Gamma-Data-Rate-Downstream TLV</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="section-5.6-1.1">
+            <p id="section-5.6-1.1.1">Type: 0x00A0<a href="#section-5.6-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.6-1.2">
+            <p id="section-5.6-1.2.1">Description: Gamma data rate (GDRds) downstream on a G.fast access line, as defined in
+clause 7.11.1 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.6-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.6-1.3">
+            <p id="section-5.6-1.3.1">Length: 4 bytes<a href="#section-5.6-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.6-1.4">
+            <p id="section-5.6-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.6-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="attainable-gamma-data-rate-upstream-tlv">
+<section id="section-5.7">
+        <h3 id="name-attainable-gamma-data-rate-">
+<a href="#section-5.7" class="section-number selfRef">5.7. </a><a href="#name-attainable-gamma-data-rate-" class="section-name selfRef">Attainable-Gamma-Data-Rate-Upstream TLV</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="section-5.7-1.1">
+            <p id="section-5.7-1.1.1">Type: 0x00A1<a href="#section-5.7-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.7-1.2">
+            <p id="section-5.7-1.2.1">Description: Attainable gamma data rate (ATTGDRus) upstream on a G.fast access line, as defined in
+clause 7.11.2 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.7-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.7-1.3">
+            <p id="section-5.7-1.3.1">Length: 4 bytes<a href="#section-5.7-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.7-1.4">
+            <p id="section-5.7-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.7-1.4.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+</section>
+</div>
+<div id="attainable-gamma-data-rate-downstream-tlv">
+<section id="section-5.8">
+        <h3 id="name-attainable-gamma-data-rate-d">
+<a href="#section-5.8" class="section-number selfRef">5.8. </a><a href="#name-attainable-gamma-data-rate-d" class="section-name selfRef">Attainable-Gamma-Data-Rate-Downstream TLV</a>
+        </h3>
+<ul class="normal">
+<li class="normal" id="section-5.8-1.1">
+            <p id="section-5.8-1.1.1">Type: 0x00A2<a href="#section-5.8-1.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.8-1.2">
+            <p id="section-5.8-1.2.1">Description: Attainable gamma data rate (ATTGDRds) downstream on a G.fast access line, as defined in
+clause 7.11.2 of <span>[<a href="#ITU-T-G.997.2" class="cite xref">ITU-T-G.997.2</a>]</span>.<a href="#section-5.8-1.2.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.8-1.3">
+            <p id="section-5.8-1.3.1">Length: 4 bytes<a href="#section-5.8-1.3.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-5.8-1.4">
+            <p id="section-5.8-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-5.8-1.4.1" class="pilcrow">¶</a></p>
 </li>
         </ul>
 </section>
 </div>
 </section>
 </div>
-<div id="ancp-based-pon-topology-discovery">
+<div id="pon-topology">
 <section id="section-6">
       <h2 id="name-ancp-based-pon-topology-dis">
 <a href="#section-6" class="section-number selfRef">6. </a><a href="#name-ancp-based-pon-topology-dis" class="section-name selfRef">ANCP-Based PON Topology Discovery</a>
@@ -1652,8 +1682,9 @@ TLVs not addressed here remain the same as applied for DSL.<a href="#section-6-1
         </h3>
 <p id="section-6.1-1">The format of the ANCP Port Up and Port Down Event messages is
 shown in <a href="#updown" class="auto internal xref">Figure 1</a>. It has the same format as the one described in
-section 6.3 of RFC6320. The only difference is that
-DSL-Line-Attributes TLV is updated as Access-Line-Attributes TLV.<a href="#section-6.1-1" class="pilcrow">¶</a></p>
+<span><a href="https://rfc-editor.org/rfc/rfc6320#section-6.3" class="relref">Section 6.3</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>. The differences are that the Tech Type is
+set to 0x01 (PON) and that the DSL-Line-Attributes TLV is replaced by the
+PON-Access-Line-Attributes TLV (<a href="#pon-line-attr" class="auto internal xref">Section 6.3.1</a>).<a href="#section-6.1-1" class="pilcrow">¶</a></p>
 <span id="name-format-of-the-ancp-port-up-"></span><div id="updown">
 <figure id="figure-1">
           <div class="alignLeft art-text artwork" id="section-6.1-2.1">
@@ -1661,10 +1692,10 @@ DSL-Line-Attributes TLV is updated as Access-Line-Attributes TLV.<a href="#secti
     0                   1                   2                   3
     0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |           TCP/IP Encapsulating Header (Section 3.2)           |
+   |     TCP/IP Encapsulating Header (RFC 6320, Section 3.2)       |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |                ANCP General Message Header                    |
-   +                      (Section 3.6.1)                          +
+   +                (RFC 6320, Section 3.6.1)                      +
    |                                                               |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
    |                                                               |
@@ -1679,7 +1710,7 @@ DSL-Line-Attributes TLV is updated as Access-Line-Attributes TLV.<a href="#secti
    ~                 Access line identifying TLV(s)                ~
    |                                                               |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-   |                ACCESS-Line-Attributes TLV                     |
+   |                PON-Access-Line-Attributes TLV                 |
    ~        (MANDATORY in Port Up, OPTIONAL in Port Down)          ~
    |                                                               |
    +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -1692,8 +1723,8 @@ DSL-Line-Attributes TLV is updated as Access-Line-Attributes TLV.<a href="#secti
 <p id="section-6.1-3">NOTE: TLVs <span class="bcp14">MAY</span> be in a different order from what is shown in this figure.<a href="#section-6.1-3" class="pilcrow">¶</a></p>
 <p id="section-6.1-4">See <span><a href="https://rfc-editor.org/rfc/rfc6320#section-3.6.1" class="relref">Section 3.6.1</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> for a description of the ANCP general
 message header. The Message Type field <span class="bcp14">MUST</span> be set to 80 for Port Up,
-81 for Port Down. It is applicable to both DSL and PON based access
-systems. The 4-bit Result field <span class="bcp14">MUST</span> be set to zero (signifying Ignore).
+81 for Port Down; these Message Types are used for both DSL and PON
+access lines. The 4-bit Result field <span class="bcp14">MUST</span> be set to zero (signifying Ignore).
 The 12-bit Result Code field and the 24-bit Transaction Identifier field
 <span class="bcp14">MUST</span> also be set to zeroes. Other fields in the general header <span class="bcp14">MUST</span> be
 set as described in <span><a href="https://rfc-editor.org/rfc/rfc6320#section-3.6" class="relref">Section 3.6</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>.<a href="#section-6.1-4" class="pilcrow">¶</a></p>
@@ -1712,20 +1743,21 @@ TLVs encapsulated within other TLVs.<a href="#section-6.1-11" class="pilcrow">¶
 <p id="section-6.1-12">Extension Block Length (16 bits): The total length of the TLVs
 carried in the extension block in bytes, including any padding within
 individual TLVs.<a href="#section-6.1-12" class="pilcrow">¶</a></p>
-<p id="section-6.1-13">TLVs: One or more TLVs to identify a PON Access line and zero or
+<p id="section-6.1-13">TLVs: One or more TLVs to identify a PON access line and zero or
 more TLVs to define its characteristics.<a href="#section-6.1-13" class="pilcrow">¶</a></p>
 </section>
 </div>
-<div id="pon-access-line-identification">
+<div id="pon-line-id">
 <section id="section-6.2">
         <h3 id="name-pon-access-line-identificat">
 <a href="#section-6.2" class="section-number selfRef">6.2. </a><a href="#name-pon-access-line-identificat" class="section-name selfRef">PON Access Line Identification</a>
         </h3>
 <p id="section-6.2-1">Most ANCP messages involve actions relating to a specific access line.
 Thus, it is necessary to describe how PON access lines are identified
-within those messages. This section defines four TLVs for that purpose
-and provides an informative description of how they are used in PON.
-TLVs not addressed here remain unchanged as applied for DSL.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
+within those messages. This section describes how the existing
+Access-Loop-Circuit-ID and Access-Loop-Remote-ID TLVs defined in
+<span><a href="https://rfc-editor.org/rfc/rfc6320#section-5.1.2" class="relref">Section 5.1.2</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> are used in PON. TLVs not addressed here
+remain unchanged as applied for DSL.<a href="#section-6.2-1" class="pilcrow">¶</a></p>
 <div id="access-loop-circuit-id-tlv">
 <section id="section-6.2.1">
           <h4 id="name-access-loop-circuit-id-tlv">
@@ -1773,229 +1805,233 @@ described in Section 5.7 of <span>[<a href="#TR156" class="cite xref">TR156</a>]
           </ul>
 </section>
 </div>
-<div id="pon-access-line-attributes-tlv">
-<section id="section-6.2.3">
+</section>
+</div>
+<div id="pon-attr-tlvs">
+<section id="section-6.3">
+        <h3 id="name-tlvs-for-pon-access-line-at">
+<a href="#section-6.3" class="section-number selfRef">6.3. </a><a href="#name-tlvs-for-pon-access-line-at" class="section-name selfRef">TLVs for PON Access Line Attributes</a>
+        </h3>
+<p id="section-6.3-1">This section defines the TLVs that describe the attributes of a PON
+access line. Except for the PON-Access-Line-Attributes TLV itself, these
+TLVs are encapsulated within the PON-Access-Line-Attributes TLV.<a href="#section-6.3-1" class="pilcrow">¶</a></p>
+<div id="pon-line-attr">
+<section id="section-6.3.1">
           <h4 id="name-pon-access-line-attributes-">
-<a href="#section-6.2.3" class="section-number selfRef">6.2.3. </a><a href="#name-pon-access-line-attributes-" class="section-name selfRef">PON-Access-Line-Attributes TLV</a>
+<a href="#section-6.3.1" class="section-number selfRef">6.3.1. </a><a href="#name-pon-access-line-attributes-" class="section-name selfRef">PON-Access-Line-Attributes TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.3-1.1">
-              <p id="section-6.2.3-1.1.1">Type: 0x0012<a href="#section-6.2.3-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.1-1.1">
+              <p id="section-6.3.1-1.1.1">Type: 0x0012<a href="#section-6.3.1-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.3-1.2">
-              <p id="section-6.2.3-1.2.1">Description: This TLV encapsulates attribute values of a PON
-access line serving a subscriber.<a href="#section-6.2.3-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.1-1.2">
+              <p id="section-6.3.1-1.2.1">Description: This TLV encapsulates attribute values of a PON
+access line serving a subscriber.<a href="#section-6.3.1-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.3-1.3">
-              <p id="section-6.2.3-1.3.1">Length: Variable (up to 1023 bytes)<a href="#section-6.2.3-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.1-1.3">
+              <p id="section-6.3.1-1.3.1">Length: Variable (up to 1023 bytes)<a href="#section-6.3.1-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.3-1.4">
-              <p id="section-6.2.3-1.4.1">Value: One or more encapsulated TLVs corresponding to PON access
+            <li class="normal" id="section-6.3.1-1.4">
+              <p id="section-6.3.1-1.4.1">Value: One or more encapsulated TLVs corresponding to PON access
 line attributes. The PON-Access-Line-Attributes TLV <span class="bcp14">MUST</span> contain at
 least one TLV when it is present in a Port Up or Port Down message.
 The actual contents are determined by the AN control
 application. Technology-independent attributes of <span>[<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>,
-such as TLV0x0090, are valid for PON and not repeated here.<a href="#section-6.2.3-1.4.1" class="pilcrow">¶</a></p>
+such as the Access-Loop-Encapsulation TLV (0x0090), are valid for PON and not repeated here.<a href="#section-6.3.1-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="pon-access-type-tlv">
-<section id="section-6.2.4">
+<section id="section-6.3.2">
           <h4 id="name-pon-access-type-tlv">
-<a href="#section-6.2.4" class="section-number selfRef">6.2.4. </a><a href="#name-pon-access-type-tlv" class="section-name selfRef">PON-Access-Type TLV</a>
+<a href="#section-6.3.2" class="section-number selfRef">6.3.2. </a><a href="#name-pon-access-type-tlv" class="section-name selfRef">PON-Access-Type TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.4-1.1">
-              <p id="section-6.2.4-1.1.1">Type: 0x0097<a href="#section-6.2.4-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.2-1.1">
+              <p id="section-6.3.2-1.1.1">Type: 0x0097<a href="#section-6.3.2-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.4-1.2">
-              <p id="section-6.2.4-1.2.1">Description: Indicates the type of PON transmission system in use.<a href="#section-6.2.4-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.2-1.2">
+              <p id="section-6.3.2-1.2.1">Description: Indicates the type of PON transmission system in use.<a href="#section-6.3.2-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.4-1.3">
-              <p id="section-6.2.4-1.3.1">Length: 4 bytes<a href="#section-6.2.4-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.2-1.3">
+              <p id="section-6.3.2-1.3.1">Length: 4 bytes<a href="#section-6.3.2-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.4-1.4">
-              <p id="section-6.2.4-1.4.1">Value: 32-bit unsigned integer<a href="#section-6.2.4-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.2-1.4">
+              <p id="section-6.3.2-1.4.1">Value: 32-bit unsigned integer<a href="#section-6.3.2-1.4.1" class="pilcrow">¶</a></p>
 <ul class="normal">
-<li class="normal" id="section-6.2.4-1.4.2.1">
-                  <p id="section-6.2.4-1.4.2.1.1">OTHER = 0<a href="#section-6.2.4-1.4.2.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.2-1.4.2.1">
+                  <p id="section-6.3.2-1.4.2.1.1">OTHER = 0<a href="#section-6.3.2-1.4.2.1.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.2">
-                  <p id="section-6.2.4-1.4.2.2.1">GPON = 1<a href="#section-6.2.4-1.4.2.2.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.2">
+                  <p id="section-6.3.2-1.4.2.2.1">GPON = 1<a href="#section-6.3.2-1.4.2.2.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.3">
-                  <p id="section-6.2.4-1.4.2.3.1">XG-PON1 = 2<a href="#section-6.2.4-1.4.2.3.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.3">
+                  <p id="section-6.3.2-1.4.2.3.1">XG-PON1 = 2<a href="#section-6.3.2-1.4.2.3.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.4">
-                  <p id="section-6.2.4-1.4.2.4.1">TWDM-PON = 3<a href="#section-6.2.4-1.4.2.4.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.4">
+                  <p id="section-6.3.2-1.4.2.4.1">TWDM-PON = 3<a href="#section-6.3.2-1.4.2.4.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.5">
-                  <p id="section-6.2.4-1.4.2.5.1">XGS-PON = 4<a href="#section-6.2.4-1.4.2.5.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.5">
+                  <p id="section-6.3.2-1.4.2.5.1">XGS-PON = 4<a href="#section-6.3.2-1.4.2.5.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.6">
-                  <p id="section-6.2.4-1.4.2.6.1">WDM-PON = 5<a href="#section-6.2.4-1.4.2.6.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.6">
+                  <p id="section-6.3.2-1.4.2.6.1">WDM-PON = 5<a href="#section-6.3.2-1.4.2.6.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.7">
-                  <p id="section-6.2.4-1.4.2.7.1">Reserved = 6<a href="#section-6.2.4-1.4.2.7.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.7">
+                  <p id="section-6.3.2-1.4.2.7.1">Reserved = 6<a href="#section-6.3.2-1.4.2.7.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.8">
-                  <p id="section-6.2.4-1.4.2.8.1">Unknown = 7<a href="#section-6.2.4-1.4.2.8.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.8">
+                  <p id="section-6.3.2-1.4.2.8.1">Unknown = 7<a href="#section-6.3.2-1.4.2.8.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.9">
-                  <p id="section-6.2.4-1.4.2.9.1">25GS-PON = 8<a href="#section-6.2.4-1.4.2.9.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.9">
+                  <p id="section-6.3.2-1.4.2.9.1">25GS-PON = 8<a href="#section-6.3.2-1.4.2.9.1" class="pilcrow">¶</a></p>
 </li>
-                <li class="normal" id="section-6.2.4-1.4.2.10">
-                  <p id="section-6.2.4-1.4.2.10.1">50G-PON = 9<a href="#section-6.2.4-1.4.2.10.1" class="pilcrow">¶</a></p>
+                <li class="normal" id="section-6.3.2-1.4.2.10">
+                  <p id="section-6.3.2-1.4.2.10.1">50G-PON = 9<a href="#section-6.3.2-1.4.2.10.1" class="pilcrow">¶</a></p>
 </li>
               </ul>
 </li>
           </ul>
 </section>
 </div>
-<div id="ontonu-average-data-rate-downstream-tlv">
-<section id="section-6.2.5">
-          <h4 id="name-ont-onu-average-data-rate-d">
-<a href="#section-6.2.5" class="section-number selfRef">6.2.5. </a><a href="#name-ont-onu-average-data-rate-d" class="section-name selfRef">ONT/ONU-Average-Data-Rate-Downstream TLV</a>
+<div id="onu-average-data-rate-downstream-tlv">
+<section id="section-6.3.3">
+          <h4 id="name-onu-average-data-rate-downs">
+<a href="#section-6.3.3" class="section-number selfRef">6.3.3. </a><a href="#name-onu-average-data-rate-downs" class="section-name selfRef">ONU-Average-Data-Rate-Downstream TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.5-1.1">
-              <p id="section-6.2.5-1.1.1">Type: 0x00B0<a href="#section-6.2.5-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.3-1.1">
+              <p id="section-6.3.3-1.1.1">Type: 0x00B0<a href="#section-6.3.3-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.5-1.2">
-              <p id="section-6.2.5-1.2.1">Description: ONT/ONU downstream average data rate L2<a href="#section-6.2.5-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.3-1.2">
+              <p id="section-6.3.3-1.2.1">Description: ONU downstream average data rate at Layer 2<a href="#section-6.3.3-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.5-1.3">
-              <p id="section-6.2.5-1.3.1">Length: 4 bytes<a href="#section-6.2.5-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.3-1.3">
+              <p id="section-6.3.3-1.3.1">Length: 4 bytes<a href="#section-6.3.3-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.5-1.4">
-              <p id="section-6.2.5-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.2.5-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.3-1.4">
+              <p id="section-6.3.3-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.3.3-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
-<div id="ontonu-peak-data-rate-downstream-tlv">
-<section id="section-6.2.6">
-          <h4 id="name-ont-onu-peak-data-rate-down">
-<a href="#section-6.2.6" class="section-number selfRef">6.2.6. </a><a href="#name-ont-onu-peak-data-rate-down" class="section-name selfRef">ONT/ONU-Peak-Data-Rate-Downstream TLV</a>
+<div id="onu-peak-data-rate-downstream-tlv">
+<section id="section-6.3.4">
+          <h4 id="name-onu-peak-data-rate-downstre">
+<a href="#section-6.3.4" class="section-number selfRef">6.3.4. </a><a href="#name-onu-peak-data-rate-downstre" class="section-name selfRef">ONU-Peak-Data-Rate-Downstream TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.6-1.1">
-              <p id="section-6.2.6-1.1.1">Type: 0x00B1<a href="#section-6.2.6-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.4-1.1">
+              <p id="section-6.3.4-1.1.1">Type: 0x00B1<a href="#section-6.3.4-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.6-1.2">
-              <p id="section-6.2.6-1.2.1">Description: ONT/ONU downstream peak data rate L2<a href="#section-6.2.6-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.4-1.2">
+              <p id="section-6.3.4-1.2.1">Description: ONU downstream peak data rate at Layer 2<a href="#section-6.3.4-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.6-1.3">
-              <p id="section-6.2.6-1.3.1">Length: 4 bytes<a href="#section-6.2.6-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.4-1.3">
+              <p id="section-6.3.4-1.3.1">Length: 4 bytes<a href="#section-6.3.4-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.6-1.4">
-              <p id="section-6.2.6-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.2.6-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.4-1.4">
+              <p id="section-6.3.4-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.3.4-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
-<div id="ontonu-maximum-data-rate-upstream-tlv">
-<section id="section-6.2.7">
-          <h4 id="name-ont-onu-maximum-data-rate-u">
-<a href="#section-6.2.7" class="section-number selfRef">6.2.7. </a><a href="#name-ont-onu-maximum-data-rate-u" class="section-name selfRef">ONT/ONU-Maximum-Data-Rate-Upstream TLV</a>
+<div id="onu-maximum-data-rate-upstream-tlv">
+<section id="section-6.3.5">
+          <h4 id="name-onu-maximum-data-rate-upstr">
+<a href="#section-6.3.5" class="section-number selfRef">6.3.5. </a><a href="#name-onu-maximum-data-rate-upstr" class="section-name selfRef">ONU-Maximum-Data-Rate-Upstream TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.7-1.1">
-              <p id="section-6.2.7-1.1.1">Type: 0x00B2<a href="#section-6.2.7-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.5-1.1">
+              <p id="section-6.3.5-1.1.1">Type: 0x00B2<a href="#section-6.3.5-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.7-1.2">
-              <p id="section-6.2.7-1.2.1">Description: ONT/ONU upstream maximum data rate L2<a href="#section-6.2.7-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.5-1.2">
+              <p id="section-6.3.5-1.2.1">Description: ONU upstream maximum data rate at Layer 2<a href="#section-6.3.5-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.7-1.3">
-              <p id="section-6.2.7-1.3.1">Length: 4 bytes<a href="#section-6.2.7-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.5-1.3">
+              <p id="section-6.3.5-1.3.1">Length: 4 bytes<a href="#section-6.3.5-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.7-1.4">
-              <p id="section-6.2.7-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.2.7-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.5-1.4">
+              <p id="section-6.3.5-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.3.5-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
-<div id="ontonu-assured-data-rate-upstream-tlv">
-<section id="section-6.2.8">
-          <h4 id="name-ont-onu-assured-data-rate-u">
-<a href="#section-6.2.8" class="section-number selfRef">6.2.8. </a><a href="#name-ont-onu-assured-data-rate-u" class="section-name selfRef">ONT/ONU-Assured-Data-Rate-Upstream TLV</a>
+<div id="onu-assured-data-rate-upstream-tlv">
+<section id="section-6.3.6">
+          <h4 id="name-onu-assured-data-rate-upstr">
+<a href="#section-6.3.6" class="section-number selfRef">6.3.6. </a><a href="#name-onu-assured-data-rate-upstr" class="section-name selfRef">ONU-Assured-Data-Rate-Upstream TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.8-1.1">
-              <p id="section-6.2.8-1.1.1">Type: 0x00B3<a href="#section-6.2.8-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.6-1.1">
+              <p id="section-6.3.6-1.1.1">Type: 0x00B3<a href="#section-6.3.6-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.8-1.2">
-              <p id="section-6.2.8-1.2.1">Description: ONT/ONU upstream assured data rate L2<a href="#section-6.2.8-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.6-1.2">
+              <p id="section-6.3.6-1.2.1">Description: ONU upstream assured data rate at Layer 2<a href="#section-6.3.6-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.8-1.3">
-              <p id="section-6.2.8-1.3.1">Length: 4 bytes<a href="#section-6.2.8-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.6-1.3">
+              <p id="section-6.3.6-1.3.1">Length: 4 bytes<a href="#section-6.3.6-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.8-1.4">
-              <p id="section-6.2.8-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.2.8-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.6-1.4">
+              <p id="section-6.3.6-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.3.6-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="pon-tree-maximum-data-rate-upstream-tlv">
-<section id="section-6.2.9">
+<section id="section-6.3.7">
           <h4 id="name-pon-tree-maximum-data-rate-">
-<a href="#section-6.2.9" class="section-number selfRef">6.2.9. </a><a href="#name-pon-tree-maximum-data-rate-" class="section-name selfRef">PON-Tree-Maximum-Data-Rate-Upstream TLV</a>
+<a href="#section-6.3.7" class="section-number selfRef">6.3.7. </a><a href="#name-pon-tree-maximum-data-rate-" class="section-name selfRef">PON-Tree-Maximum-Data-Rate-Upstream TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.9-1.1">
-              <p id="section-6.2.9-1.1.1">Type: 0x00B4<a href="#section-6.2.9-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.7-1.1">
+              <p id="section-6.3.7-1.1.1">Type: 0x00B4<a href="#section-6.3.7-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.9-1.2">
-              <p id="section-6.2.9-1.2.1">Description: PON Tree upstream maximum data rate L2<a href="#section-6.2.9-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.7-1.2">
+              <p id="section-6.3.7-1.2.1">Description: PON Tree upstream maximum data rate at Layer 2<a href="#section-6.3.7-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.9-1.3">
-              <p id="section-6.2.9-1.3.1">Length: 4 bytes<a href="#section-6.2.9-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.7-1.3">
+              <p id="section-6.3.7-1.3.1">Length: 4 bytes<a href="#section-6.3.7-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.9-1.4">
-              <p id="section-6.2.9-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.2.9-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.7-1.4">
+              <p id="section-6.3.7-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.3.7-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="pon-tree-maximum-data-rate-downstream-tlv">
-<section id="section-6.2.10">
+<section id="section-6.3.8">
           <h4 id="name-pon-tree-maximum-data-rate-d">
-<a href="#section-6.2.10" class="section-number selfRef">6.2.10. </a><a href="#name-pon-tree-maximum-data-rate-d" class="section-name selfRef">PON-Tree-Maximum-Data-Rate-Downstream TLV</a>
+<a href="#section-6.3.8" class="section-number selfRef">6.3.8. </a><a href="#name-pon-tree-maximum-data-rate-d" class="section-name selfRef">PON-Tree-Maximum-Data-Rate-Downstream TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.10-1.1">
-              <p id="section-6.2.10-1.1.1">Type: 0x00B5<a href="#section-6.2.10-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.8-1.1">
+              <p id="section-6.3.8-1.1.1">Type: 0x00B5<a href="#section-6.3.8-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.10-1.2">
-              <p id="section-6.2.10-1.2.1">Description: PON Tree downstream maximum data rate L2<a href="#section-6.2.10-1.2.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.8-1.2">
+              <p id="section-6.3.8-1.2.1">Description: PON Tree downstream maximum data rate at Layer 2<a href="#section-6.3.8-1.2.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.10-1.3">
-              <p id="section-6.2.10-1.3.1">Length: 4 bytes<a href="#section-6.2.10-1.3.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.8-1.3">
+              <p id="section-6.3.8-1.3.1">Length: 4 bytes<a href="#section-6.3.8-1.3.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.10-1.4">
-              <p id="section-6.2.10-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.2.10-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.8-1.4">
+              <p id="section-6.3.8-1.4.1">Value: Rate in kbits/s as a 32-bit unsigned integer<a href="#section-6.3.8-1.4.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
 </div>
 <div id="reserved-tlv">
-<section id="section-6.2.11">
+<section id="section-6.3.9">
           <h4 id="name-reserved-tlv">
-<a href="#section-6.2.11" class="section-number selfRef">6.2.11. </a><a href="#name-reserved-tlv" class="section-name selfRef">Reserved TLV</a>
+<a href="#section-6.3.9" class="section-number selfRef">6.3.9. </a><a href="#name-reserved-tlv" class="section-name selfRef">Reserved TLV</a>
           </h4>
 <ul class="normal">
-<li class="normal" id="section-6.2.11-1.1">
-              <p id="section-6.2.11-1.1.1">Type: 0x0098 - 0x009A, 0x00B6 - 0x00B7<a href="#section-6.2.11-1.1.1" class="pilcrow">¶</a></p>
+<li class="normal" id="section-6.3.9-1.1">
+              <p id="section-6.3.9-1.1.1">Type: 0x0098 - 0x009A, 0x00B6 - 0x00B7<a href="#section-6.3.9-1.1.1" class="pilcrow">¶</a></p>
 </li>
-            <li class="normal" id="section-6.2.11-1.2">
-              <p id="section-6.2.11-1.2.1">Description: Reserved<a href="#section-6.2.11-1.2.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-6.2.11-1.3">
-              <p id="section-6.2.11-1.3.1">Length: tbd<a href="#section-6.2.11-1.3.1" class="pilcrow">¶</a></p>
-</li>
-            <li class="normal" id="section-6.2.11-1.4">
-              <p id="section-6.2.11-1.4.1">Value: tbd<a href="#section-6.2.11-1.4.1" class="pilcrow">¶</a></p>
+            <li class="normal" id="section-6.3.9-1.2">
+              <p id="section-6.3.9-1.2.1">Description: Reserved<a href="#section-6.3.9-1.2.1" class="pilcrow">¶</a></p>
 </li>
           </ul>
 </section>
@@ -2018,27 +2054,50 @@ beyond those discussed in <span>[<a href="#RFC6320" class="cite xref">RFC6320</a
       <h2 id="name-iana-considerations">
 <a href="#section-8" class="section-number selfRef">8. </a><a href="#name-iana-considerations" class="section-name selfRef">IANA Considerations</a>
       </h2>
-<div id="early-iana-allocation-request">
-<section id="section-8.1">
-        <h3 id="name-early-iana-allocation-reque">
-<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-early-iana-allocation-reque" class="section-name selfRef">Early IANA Allocation Request</a>
-        </h3>
-<p id="section-8.1-1">Note to the RFC Editor and IANA:
-Multiple vendors have already implemented the ANCP extensions described in this document,
-and the exact TLV Type values specified below are actively deployed in production networks.
-To prevent severe breakage of backwards compatibility within this existing deployed base,
-the authors formally request the early allocation of these specific TLV Type values
-according to the procedures defined in <span>[<a href="#RFC7120" class="cite xref">RFC7120</a>]</span>.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
-</section>
-</div>
 <div id="ancp-tlv-type-registry">
-<section id="section-8.2">
+<section id="section-8.1">
         <h3 id="name-ancp-tlv-type-registry">
-<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-ancp-tlv-type-registry" class="section-name selfRef">ANCP TLV Type Registry</a>
+<a href="#section-8.1" class="section-number selfRef">8.1. </a><a href="#name-ancp-tlv-type-registry" class="section-name selfRef">ANCP TLV Type Registry</a>
         </h3>
-<p id="section-8.2-1">This document defines the following sets of new TLVs for PON and evolving DSL access technologies.
-Some values previously defined by <span>[<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> are referenced here for completeness.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
-<p id="section-8.2-2">IANA is requested to allocate the specific code points listed below in the "ANCP TLV Type" registry.<a href="#section-8.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-1">This document defines the following sets of new TLVs for PON and evolving DSL access technologies.<a href="#section-8.1-1" class="pilcrow">¶</a></p>
+<p id="section-8.1-2">IANA is requested to allocate the specific code points listed below in the "ANCP TLV Type" registry.<a href="#section-8.1-2" class="pilcrow">¶</a></p>
+<p id="section-8.1-3"><span><a href="https://rfc-editor.org/rfc/rfc6320#section-10.6" class="relref">Section 10.6</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> states that IANA <span class="bcp14">SHOULD</span> assign new values sequentially
+beginning at 0x100. Multiple vendors have already implemented the ANCP extensions
+described in this document, and the TLV Type values listed below are deployed in
+production networks. To preserve interoperability with this deployed base, IANA is
+requested to assign exactly these values rather than the next sequential values.<a href="#section-8.1-3" class="pilcrow">¶</a></p>
+<p id="section-8.1-4">The TLV Types assigned by <span>[<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> for access line identification
+(0x0001, 0x0002) and DSL line attributes (0x0081 to 0x008E, 0x0090) use the
+same values as the access loop identification and characterization
+sub-options that Access Nodes acting as intermediate agents insert into PPPoE
+Discovery and DHCP messages (<span>[<a href="#TR101" class="cite xref">TR101</a>]</span>), and as the Broadband Forum (formerly
+DSL Forum) RADIUS attributes (<span>[<a href="#RFC4679" class="cite xref">RFC4679</a>]</span>) and L2TP Access Line Information
+AVPs (<span>[<a href="#RFC5515" class="cite xref">RFC5515</a>]</span>), both of which use Vendor ID 3561. By informal agreement among vendors, the PON and
+G.fast access line attributes defined in this document use the same values in
+ANCP, in the sub-options inserted by intermediate agents, and in the
+corresponding RADIUS attributes and L2TP AVPs. A common numbering across
+these protocols allows a NAS to process access line attributes in the same
+way, independent of the protocol by which they were received.<a href="#section-8.1-4" class="pilcrow">¶</a></p>
+<p id="section-8.1-5">Because these sub-options are encoded in a single octet, a common numbering
+is only possible for values below 0x100. This document therefore updates the
+guidance in <span><a href="https://rfc-editor.org/rfc/rfc6320#section-10.6" class="relref">Section 10.6</a> of [<a href="#RFC6320" class="cite xref">RFC6320</a>]</span> as follows:<a href="#section-8.1-5" class="pilcrow">¶</a></p>
+<ul class="normal">
+<li class="normal" id="section-8.1-6.1">
+            <p id="section-8.1-6.1.1">TLV Types for access line attributes that can also be conveyed by
+intermediate agents, such as DSL or PON access line attributes, are
+assigned from the range 0x0001 to 0x00FF. Where a corresponding
+sub-option value is already in use, the same value is assigned.<a href="#section-8.1-6.1.1" class="pilcrow">¶</a></p>
+</li>
+          <li class="normal" id="section-8.1-6.2">
+            <p id="section-8.1-6.2.1">All other TLV Types, which are used by ANCP only, continue to be assigned
+sequentially beginning at 0x0100.<a href="#section-8.1-6.2.1" class="pilcrow">¶</a></p>
+</li>
+        </ul>
+<p id="section-8.1-7">The PON-Access-Line-Attributes TLV (0x0012) is used by ANCP only, but is
+requested with its deployed value as described above.<a href="#section-8.1-7" class="pilcrow">¶</a></p>
+<p id="section-8.1-8">The TLV Types used by early pre-standard implementations for the PON TLVs
+conflict with TLV Types assigned by <span>[<a href="#RFC7256" class="cite xref">RFC7256</a>]</span> (see <a href="#pre-standard" class="auto internal xref">Appendix A</a>) and
+are therefore not used.<a href="#section-8.1-8" class="pilcrow">¶</a></p>
 <table class="center" id="table-1">
           <caption><a href="#table-1" class="selfRef">Table 1</a></caption>
 <thead>
@@ -2049,41 +2108,6 @@ Some values previously defined by <span>[<a href="#RFC6320" class="cite xref">RF
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0000</td>
-              <td class="text-left" rowspan="1" colspan="1">Reserved</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0001</td>
-              <td class="text-left" rowspan="1" colspan="1">Access-Loop-Circuit-ID</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0002</td>
-              <td class="text-left" rowspan="1" colspan="1">Access-Loop-Remote-ID</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0003</td>
-              <td class="text-left" rowspan="1" colspan="1">Access-Aggregation-Circuit-ID-ASCII</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0005</td>
-              <td class="text-left" rowspan="1" colspan="1">Service-Profile-Name</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0006</td>
-              <td class="text-left" rowspan="1" colspan="1">Access-Aggregation-Circuit-ID-Binary</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0011</td>
-              <td class="text-left" rowspan="1" colspan="1">Command</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x0012</td>
               <td class="text-left" rowspan="1" colspan="1">PON-Access-Line-Attributes</td>
@@ -2111,62 +2135,62 @@ Some values previously defined by <span>[<a href="#RFC6320" class="cite xref">RF
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x009B</td>
-              <td class="text-left" rowspan="1" colspan="1">Expected Throughput (ETR) upstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Expected-Throughput-Upstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x009C</td>
-              <td class="text-left" rowspan="1" colspan="1">Expected Throughput (ETR) downstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Expected-Throughput-Downstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x009D</td>
-              <td class="text-left" rowspan="1" colspan="1">Attainable Expected Throughput (ATTETR) upstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Attainable-Expected-Throughput-Upstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x009E</td>
-              <td class="text-left" rowspan="1" colspan="1">Attainable Expected Throughput (ATTETR) downstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Attainable-Expected-Throughput-Downstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x009F</td>
-              <td class="text-left" rowspan="1" colspan="1">Gamma Data Rate (GDR) upstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Gamma-Data-Rate-Upstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00A0</td>
-              <td class="text-left" rowspan="1" colspan="1">Gamma Data Rate (GDR) downstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Gamma-Data-Rate-Downstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00A1</td>
-              <td class="text-left" rowspan="1" colspan="1">Attainable Gamma Data Rate (ATTGDR) upstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Attainable-Gamma-Data-Rate-Upstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00A2</td>
-              <td class="text-left" rowspan="1" colspan="1">Attainable Gamma Data Rate (ATTGDR) downstream</td>
+              <td class="text-left" rowspan="1" colspan="1">Attainable-Gamma-Data-Rate-Downstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00B0</td>
-              <td class="text-left" rowspan="1" colspan="1">ONT/ONU-Average-Data-Rate-Downstream</td>
+              <td class="text-left" rowspan="1" colspan="1">ONU-Average-Data-Rate-Downstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00B1</td>
-              <td class="text-left" rowspan="1" colspan="1">ONT/ONU-Peak-Data-Rate-Downstream</td>
+              <td class="text-left" rowspan="1" colspan="1">ONU-Peak-Data-Rate-Downstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00B2</td>
-              <td class="text-left" rowspan="1" colspan="1">ONT/ONU-Maximum-Data-Rate-Upstream</td>
+              <td class="text-left" rowspan="1" colspan="1">ONU-Maximum-Data-Rate-Upstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0x00B3</td>
-              <td class="text-left" rowspan="1" colspan="1">ONT/ONU-Assured-Data-Rate-Upstream</td>
+              <td class="text-left" rowspan="1" colspan="1">ONU-Assured-Data-Rate-Upstream</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
@@ -2189,37 +2213,22 @@ Some values previously defined by <span>[<a href="#RFC6320" class="cite xref">RF
               <td class="text-left" rowspan="1" colspan="1">Reserved</td>
               <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x0106</td>
-              <td class="text-left" rowspan="1" colspan="1">Status-Info</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x1000</td>
-              <td class="text-left" rowspan="1" colspan="1">Target (single access line variant)</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
-            <tr>
-              <td class="text-left" rowspan="1" colspan="1">0x1001 -</td>
-              <td class="text-left" rowspan="1" colspan="1">Reserved for Target variants</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
-            </tr>
           </tbody>
         </table>
-<p id="section-8.2-4">Note to the RFC Editor: Please replace "TBD1" with the assigned RFC number prior to publication.<a href="#section-8.2-4" class="pilcrow">¶</a></p>
+<p id="section-8.1-10">Note to the RFC Editor: Please replace "TBD1" with the assigned RFC number prior to publication.<a href="#section-8.1-10" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="creation-of-the-ancp-dsl-type-registry">
-<section id="section-8.3">
+<section id="section-8.2">
         <h3 id="name-creation-of-the-ancp-dsl-ty">
-<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-creation-of-the-ancp-dsl-ty" class="section-name selfRef">Creation of the ANCP DSL-Type Registry</a>
+<a href="#section-8.2" class="section-number selfRef">8.2. </a><a href="#name-creation-of-the-ancp-dsl-ty" class="section-name selfRef">Creation of the ANCP DSL-Type Registry</a>
         </h3>
-<p id="section-8.3-1">This document requests that IANA create a new registry titled "ANCP DSL-Type" within the
-Access Node Control Protocol (ANCP).<a href="#section-8.3-1" class="pilcrow">¶</a></p>
-<p id="section-8.3-2">The registration procedure for this registry is "IETF Review" as defined in RFC 8126.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
-<p id="section-8.3-3">The registry consists of 32-bit unsigned integers. IANA is requested to populate this new
+<p id="section-8.2-1">This document requests that IANA create a new registry titled "ANCP DSL-Type" within the
+"Access Node Control Protocol (ANCP)" registry group.<a href="#section-8.2-1" class="pilcrow">¶</a></p>
+<p id="section-8.2-2">The registration procedure for this registry is "IETF Review" as defined in <span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>.<a href="#section-8.2-2" class="pilcrow">¶</a></p>
+<p id="section-8.2-3">The registry consists of 32-bit unsigned integers. IANA is requested to populate this new
 registry with the initial values defined in RFC 6320, as well as the new values defined
-in this document (which are subject to the early allocation request noted above).<a href="#section-8.3-3" class="pilcrow">¶</a></p>
+in this document.<a href="#section-8.2-3" class="pilcrow">¶</a></p>
 <table class="center" id="table-2">
           <caption><a href="#table-2" class="selfRef">Table 2</a></caption>
 <thead>
@@ -2232,7 +2241,7 @@ in this document (which are subject to the early allocation request noted above)
           <tbody>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0</td>
-              <td class="text-left" rowspan="1" colspan="1">Other</td>
+              <td class="text-left" rowspan="1" colspan="1">OTHER</td>
               <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
             </tr>
             <tr>
@@ -2268,51 +2277,51 @@ in this document (which are subject to the early allocation request noted above)
             <tr>
               <td class="text-left" rowspan="1" colspan="1">7</td>
               <td class="text-left" rowspan="1" colspan="1">Unknown</td>
-              <td class="text-left" rowspan="1" colspan="1">RFC 6320</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">8</td>
               <td class="text-left" rowspan="1" colspan="1">G.fast</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">9</td>
               <td class="text-left" rowspan="1" colspan="1">VDSL2 Annex Q</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">10</td>
               <td class="text-left" rowspan="1" colspan="1">SDSL bonded</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">11</td>
               <td class="text-left" rowspan="1" colspan="1">VDSL2 bonded</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">12</td>
               <td class="text-left" rowspan="1" colspan="1">G.fast bonded</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">13</td>
               <td class="text-left" rowspan="1" colspan="1">VDSL2 Annex Q bonded</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
           </tbody>
         </table>
 </section>
 </div>
 <div id="creation-of-the-ancp-pon-access-type-registry">
-<section id="section-8.4">
+<section id="section-8.3">
         <h3 id="name-creation-of-the-ancp-pon-ac">
-<a href="#section-8.4" class="section-number selfRef">8.4. </a><a href="#name-creation-of-the-ancp-pon-ac" class="section-name selfRef">Creation of the ANCP PON-Access-Type Registry</a>
+<a href="#section-8.3" class="section-number selfRef">8.3. </a><a href="#name-creation-of-the-ancp-pon-ac" class="section-name selfRef">Creation of the ANCP PON-Access-Type Registry</a>
         </h3>
-<p id="section-8.4-1">This document requests that IANA create a new registry titled "ANCP PON-Access-Type"
-within the Access Node Control Protocol (ANCP) parameters.<a href="#section-8.4-1" class="pilcrow">¶</a></p>
-<p id="section-8.4-2">The registration procedure for this registry is "IETF Review" as defined in RFC 8126.<a href="#section-8.4-2" class="pilcrow">¶</a></p>
-<p id="section-8.4-3">The registry consists of 32-bit unsigned integers representing the type of PON transmission system in use. IANA is requested to populate this new registry with the initial values defined in this document (which are subject to the early allocation request noted above).<a href="#section-8.4-3" class="pilcrow">¶</a></p>
+<p id="section-8.3-1">This document requests that IANA create a new registry titled "ANCP PON-Access-Type"
+within the "Access Node Control Protocol (ANCP)" registry group.<a href="#section-8.3-1" class="pilcrow">¶</a></p>
+<p id="section-8.3-2">The registration procedure for this registry is "IETF Review" as defined in <span>[<a href="#RFC8126" class="cite xref">RFC8126</a>]</span>.<a href="#section-8.3-2" class="pilcrow">¶</a></p>
+<p id="section-8.3-3">The registry consists of 32-bit unsigned integers representing the type of PON transmission system in use. IANA is requested to populate this new registry with the initial values defined in this document.<a href="#section-8.3-3" class="pilcrow">¶</a></p>
 <table class="center" id="table-3">
           <caption><a href="#table-3" class="selfRef">Table 3</a></caption>
 <thead>
@@ -2326,52 +2335,52 @@ within the Access Node Control Protocol (ANCP) parameters.<a href="#section-8.4-
             <tr>
               <td class="text-left" rowspan="1" colspan="1">0</td>
               <td class="text-left" rowspan="1" colspan="1">OTHER</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">1</td>
               <td class="text-left" rowspan="1" colspan="1">GPON</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">2</td>
               <td class="text-left" rowspan="1" colspan="1">XG-PON1</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">3</td>
               <td class="text-left" rowspan="1" colspan="1">TWDM-PON</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">4</td>
               <td class="text-left" rowspan="1" colspan="1">XGS-PON</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">5</td>
               <td class="text-left" rowspan="1" colspan="1">WDM-PON</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">6</td>
               <td class="text-left" rowspan="1" colspan="1">Reserved</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">7</td>
               <td class="text-left" rowspan="1" colspan="1">Unknown</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">8</td>
               <td class="text-left" rowspan="1" colspan="1">25GS-PON</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
             <tr>
               <td class="text-left" rowspan="1" colspan="1">9</td>
               <td class="text-left" rowspan="1" colspan="1">50G-PON</td>
-              <td class="text-left" rowspan="1" colspan="1">TBD1</td>
+              <td class="text-left" rowspan="1" colspan="1">RFC TBD1</td>
             </tr>
           </tbody>
         </table>
@@ -2390,6 +2399,10 @@ within the Access Node Control Protocol (ANCP) parameters.<a href="#section-8.4-
 <a href="#section-9.1" class="section-number selfRef">9.1. </a><a href="#name-normative-references" class="section-name selfRef">Normative References</a>
         </h3>
 <dl class="references">
+<dt id="ITU-T-G.997.2">[ITU-T-G.997.2]</dt>
+        <dd>
+<span class="refAuthor">ITU-T</span>, <span class="refTitle">"Physical layer management for G.fast transceivers"</span>, <span class="seriesInfo">ITU-T Recommendation G.997.2</span>, <time datetime="2019-03" class="refDate">March 2019</time>, <span>&lt;<a href="https://www.itu.int/rec/T-REC-G.997.2">https://www.itu.int/rec/T-REC-G.997.2</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC2119">[RFC2119]</dt>
         <dd>
 <span class="refAuthor">Bradner, S.</span>, <span class="refTitle">"Key words for use in RFCs to Indicate Requirement Levels"</span>, <span class="seriesInfo">BCP 14</span>, <span class="seriesInfo">RFC 2119</span>, <span class="seriesInfo">DOI 10.17487/RFC2119</span>, <time datetime="1997-03" class="refDate">March 1997</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc2119">https://www.rfc-editor.org/rfc/rfc2119</a>&gt;</span>. </dd>
@@ -2398,13 +2411,9 @@ within the Access Node Control Protocol (ANCP) parameters.<a href="#section-8.4-
         <dd>
 <span class="refAuthor">Wadhwa, S.</span>, <span class="refAuthor">Moisand, J.</span>, <span class="refAuthor">Haag, T.</span>, <span class="refAuthor">Voigt, N.</span>, and <span class="refAuthor">T. Taylor, Ed.</span>, <span class="refTitle">"Protocol for Access Node Control Mechanism in Broadband Networks"</span>, <span class="seriesInfo">RFC 6320</span>, <span class="seriesInfo">DOI 10.17487/RFC6320</span>, <time datetime="2011-10" class="refDate">October 2011</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6320">https://www.rfc-editor.org/rfc/rfc6320</a>&gt;</span>. </dd>
 <dd class="break"></dd>
-<dt id="RFC6934">[RFC6934]</dt>
+<dt id="RFC8126">[RFC8126]</dt>
         <dd>
-<span class="refAuthor">Bitar, N., Ed.</span>, <span class="refAuthor">Wadhwa, S., Ed.</span>, <span class="refAuthor">Haag, T.</span>, and <span class="refAuthor">H. Li</span>, <span class="refTitle">"Applicability of the Access Node Control Mechanism to Broadband Networks Based on Passive Optical Networks (PONs)"</span>, <span class="seriesInfo">RFC 6934</span>, <span class="seriesInfo">DOI 10.17487/RFC6934</span>, <time datetime="2013-06" class="refDate">June 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6934">https://www.rfc-editor.org/rfc/rfc6934</a>&gt;</span>. </dd>
-<dd class="break"></dd>
-<dt id="RFC7120">[RFC7120]</dt>
-        <dd>
-<span class="refAuthor">Cotton, M.</span>, <span class="refTitle">"Early IANA Allocation of Standards Track Code Points"</span>, <span class="seriesInfo">BCP 100</span>, <span class="seriesInfo">RFC 7120</span>, <span class="seriesInfo">DOI 10.17487/RFC7120</span>, <time datetime="2014-01" class="refDate">January 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7120">https://www.rfc-editor.org/rfc/rfc7120</a>&gt;</span>. </dd>
+<span class="refAuthor">Cotton, M.</span>, <span class="refAuthor">Leiba, B.</span>, and <span class="refAuthor">T. Narten</span>, <span class="refTitle">"Guidelines for Writing an IANA Considerations Section in RFCs"</span>, <span class="seriesInfo">BCP 26</span>, <span class="seriesInfo">RFC 8126</span>, <span class="seriesInfo">DOI 10.17487/RFC8126</span>, <time datetime="2017-06" class="refDate">June 2017</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc8126">https://www.rfc-editor.org/rfc/rfc8126</a>&gt;</span>. </dd>
 <dd class="break"></dd>
 <dt id="RFC8174">[RFC8174]</dt>
       <dd>
@@ -2419,9 +2428,29 @@ within the Access Node Control Protocol (ANCP) parameters.<a href="#section-8.4-
 <a href="#section-9.2" class="section-number selfRef">9.2. </a><a href="#name-informative-references" class="section-name selfRef">Informative References</a>
         </h3>
 <dl class="references">
+<dt id="RFC4679">[RFC4679]</dt>
+        <dd>
+<span class="refAuthor">Mammoliti, V.</span>, <span class="refAuthor">Zorn, G.</span>, <span class="refAuthor">Arberg, P.</span>, and <span class="refAuthor">R. Rennison</span>, <span class="refTitle">"DSL Forum Vendor-Specific RADIUS Attributes"</span>, <span class="seriesInfo">RFC 4679</span>, <span class="seriesInfo">DOI 10.17487/RFC4679</span>, <time datetime="2006-09" class="refDate">September 2006</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc4679">https://www.rfc-editor.org/rfc/rfc4679</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC5515">[RFC5515]</dt>
+        <dd>
+<span class="refAuthor">Mammoliti, V.</span>, <span class="refAuthor">Pignataro, C.</span>, <span class="refAuthor">Arberg, P.</span>, <span class="refAuthor">Gibbons, J.</span>, and <span class="refAuthor">P. Howard</span>, <span class="refTitle">"Layer 2 Tunneling Protocol (L2TP) Access Line Information Attribute Value Pair (AVP) Extensions"</span>, <span class="seriesInfo">RFC 5515</span>, <span class="seriesInfo">DOI 10.17487/RFC5515</span>, <time datetime="2009-05" class="refDate">May 2009</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5515">https://www.rfc-editor.org/rfc/rfc5515</a>&gt;</span>. </dd>
+<dd class="break"></dd>
 <dt id="RFC5851">[RFC5851]</dt>
         <dd>
 <span class="refAuthor">Ooghe, S.</span>, <span class="refAuthor">Voigt, N.</span>, <span class="refAuthor">Platnic, M.</span>, <span class="refAuthor">Haag, T.</span>, and <span class="refAuthor">S. Wadhwa</span>, <span class="refTitle">"Framework and Requirements for an Access Node Control Mechanism in Broadband Multi-Service Networks"</span>, <span class="seriesInfo">RFC 5851</span>, <span class="seriesInfo">DOI 10.17487/RFC5851</span>, <time datetime="2010-05" class="refDate">May 2010</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc5851">https://www.rfc-editor.org/rfc/rfc5851</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC6934">[RFC6934]</dt>
+        <dd>
+<span class="refAuthor">Bitar, N., Ed.</span>, <span class="refAuthor">Wadhwa, S., Ed.</span>, <span class="refAuthor">Haag, T.</span>, and <span class="refAuthor">H. Li</span>, <span class="refTitle">"Applicability of the Access Node Control Mechanism to Broadband Networks Based on Passive Optical Networks (PONs)"</span>, <span class="seriesInfo">RFC 6934</span>, <span class="seriesInfo">DOI 10.17487/RFC6934</span>, <time datetime="2013-06" class="refDate">June 2013</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc6934">https://www.rfc-editor.org/rfc/rfc6934</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="RFC7256">[RFC7256]</dt>
+        <dd>
+<span class="refAuthor">Le Faucheur, F.</span>, <span class="refAuthor">Maglione, R.</span>, and <span class="refAuthor">T. Taylor</span>, <span class="refTitle">"Multicast Control Extensions for the Access Node Control Protocol (ANCP)"</span>, <span class="seriesInfo">RFC 7256</span>, <span class="seriesInfo">DOI 10.17487/RFC7256</span>, <time datetime="2014-07" class="refDate">July 2014</time>, <span>&lt;<a href="https://www.rfc-editor.org/rfc/rfc7256">https://www.rfc-editor.org/rfc/rfc7256</a>&gt;</span>. </dd>
+<dd class="break"></dd>
+<dt id="TR101">[TR101]</dt>
+        <dd>
+<span class="refAuthor">Broadband Forum</span>, <span class="refTitle">"Migration to Ethernet-Based Broadband Aggregation"</span>, <span class="seriesInfo">TR 101 Issue 2</span>, <time datetime="2011-07" class="refDate">July 2011</time>. </dd>
 <dd class="break"></dd>
 <dt id="TR156">[TR156]</dt>
       <dd>
@@ -2432,22 +2461,112 @@ within the Access Node Control Protocol (ANCP) parameters.<a href="#section-8.4-
 </div>
 </section>
 </div>
-<div id="acknowledgments">
+<div id="pre-standard">
 <section id="appendix-A">
+      <h2 id="name-tlv-types-used-by-earlier-v">
+<a href="#appendix-A" class="section-number selfRef">Appendix A. </a><a href="#name-tlv-types-used-by-earlier-v" class="section-name selfRef">TLV Types Used by Earlier Versions</a>
+      </h2>
+<p id="appendix-A-1">This appendix is informative. It documents the TLV Types used by earlier
+versions of this document, some of which have been implemented and deployed.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
+<p id="appendix-A-2">In all versions of this document, Port Up and Port Down messages for PON use
+Tech Type 0x01 and the PON-Access-Line-Attributes TLV (0x0012). The
+DSL-Type and PON-Access-Type values are the same in all versions, except that
+PON-Access-Type values 8 (25GS-PON) and 9 (50G-PON) were added in -14, and
+DSL-Type value 7 (Unknown), listed only in the IANA table of -14, and
+PON-Access-Type value 6 (Reserved) were added in -15.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+<p id="appendix-A-3">The TLV Types differ between versions as follows:<a href="#appendix-A-3" class="pilcrow">¶</a></p>
+<span id="name-tlv-types-used-by-earlier-ve"></span><table class="center" id="table-4">
+        <caption>
+<a href="#table-4" class="selfRef">Table 4</a>:
+<a href="#name-tlv-types-used-by-earlier-ve" class="selfRef">TLV Types Used by Earlier Versions</a>
+        </caption>
+<thead>
+          <tr>
+            <th class="text-left" rowspan="1" colspan="1">TLV</th>
+            <th class="text-left" rowspan="1" colspan="1">-00, -01</th>
+            <th class="text-left" rowspan="1" colspan="1">-02</th>
+            <th class="text-left" rowspan="1" colspan="1">-03 and later</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">PON-Access-Type</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0092</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1001</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0097</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">ONU-Average-Data-Rate-Downstream</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0093</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1002</td>
+            <td class="text-left" rowspan="1" colspan="1">0x00B0</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">ONU-Peak-Data-Rate-Downstream</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0094</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1003</td>
+            <td class="text-left" rowspan="1" colspan="1">0x00B1</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">ONU-Maximum-Data-Rate-Upstream</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0095</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1004</td>
+            <td class="text-left" rowspan="1" colspan="1">0x00B2</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">ONU-Assured-Data-Rate-Upstream</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0096</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1005</td>
+            <td class="text-left" rowspan="1" colspan="1">0x00B3</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">PON-Tree-Maximum-Data-Rate-Upstream</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0097</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1006</td>
+            <td class="text-left" rowspan="1" colspan="1">0x00B4</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">PON-Tree-Maximum-Data-Rate-Downstream</td>
+            <td class="text-left" rowspan="1" colspan="1">0x0098</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1007</td>
+            <td class="text-left" rowspan="1" colspan="1">0x00B5</td>
+          </tr>
+          <tr>
+            <td class="text-left" rowspan="1" colspan="1">G.fast TLVs (<a href="#gfast-tlvs" class="auto internal xref">Section 5</a>)</td>
+            <td class="text-left" rowspan="1" colspan="1">0x009B - 0x00A2</td>
+            <td class="text-left" rowspan="1" colspan="1">0x1008 - 0x100F</td>
+            <td class="text-left" rowspan="1" colspan="1">0x009B - 0x00A2</td>
+          </tr>
+        </tbody>
+      </table>
+<p id="appendix-A-5">TLV Types 0x0092 to 0x0096 used by versions -00 and -01 were assigned to
+multicast TLVs by <span>[<a href="#RFC7256" class="cite xref">RFC7256</a>]</span>, and TLV Types 0x1001 to 0x100F used by version
+-02 fall within the range 0x1001 to 0x1020 reserved for Target variants by
+<span>[<a href="#RFC6320" class="cite xref">RFC6320</a>]</span>. TLV Type 0x0097 denotes
+PON-Tree-Maximum-Data-Rate-Upstream in versions -00 and -01, but
+PON-Access-Type in version -03 and later. Versions -00 and -01 also used TLV Type 0x0098 for
+PON-Tree-Maximum-Data-Rate-Downstream and defined TLV Types 0x0099 and 0x009A as
+reserved for future PON rate attributes. Version -03 and later moved these two
+reserved TLV Types to 0x00B6 and 0x00B7. This document reserves TLV Types
+0x0098 to 0x009A and 0x00B6 to 0x00B7 so that they are not reassigned.<a href="#appendix-A-5" class="pilcrow">¶</a></p>
+</section>
+</div>
+<div id="acknowledgments">
+<section id="appendix-B">
       <h2 id="name-acknowledgments">
 <a href="#name-acknowledgments" class="section-name selfRef">Acknowledgments</a>
       </h2>
-<p id="appendix-A-1">The authors would like to give special recognition to Hongyu Li, who served as a primary
+<p id="appendix-B-1">The authors would like to give special recognition to Hongyu Li, who served as a primary
 author on earlier versions of this draft. His foundational efforts and significant technical
 contributions during his time at Huawei Technologies were instrumental in shaping this
-document.<a href="#appendix-A-1" class="pilcrow">¶</a></p>
-<p id="appendix-A-2">Many thanks to Norbert Voigt, John Gibbons, Sven Ooghe, Koen De Sagher and
+document.<a href="#appendix-B-1" class="pilcrow">¶</a></p>
+<p id="appendix-B-2">Many thanks to Norbert Voigt, John Gibbons, Sven Ooghe, Koen De Sagher and
 Sven Leimer for joint work reviewing the document and providing valuable
-comments to this document.<a href="#appendix-A-2" class="pilcrow">¶</a></p>
+comments to this document.<a href="#appendix-B-2" class="pilcrow">¶</a></p>
 </section>
 </div>
 <div id="authors-addresses">
-<section id="appendix-B">
+<section id="appendix-C">
       <h2 id="name-authors-addresses">
 <a href="#name-authors-addresses" class="section-name selfRef">Authors' Addresses</a>
       </h2>
